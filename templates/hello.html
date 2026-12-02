@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>留言墙</title>
+    <style>
+        body {
+            margin: 0; min-height: 100vh;
+            background: #0f172a; color: #e2e8f0;
+            font-family: system-ui, sans-serif;
+            padding: 48px 16px;
+        }
+        .card { max-width: 640px; margin: 0 auto; }
+        h1 { font-size: 28px; margin: 0 0 4px; }
+        .sub { color: #94a3b8; margin: 0 0 24px; }
+
+        .form {
+            background: #1e293b; border-radius: 12px;
+            padding: 18px 20px; margin-bottom: 28px;
+        }
+        .form input, .form textarea {
+            width: 100%; box-sizing: border-box;
+            background: #0f172a; color: #e2e8f0;
+            border: 1px solid #334155; border-radius: 8px;
+            padding: 10px 12px; margin-bottom: 10px;
+            font-family: inherit; font-size: 15px;
+        }
+        .form input:focus, .form textarea:focus {
+            outline: none; border-color: #38bdf8;
+        }
+        .form textarea { resize: vertical; }
+        .form button {
+            background: #38bdf8; color: #0f172a;
+            border: 0; border-radius: 8px;
+            padding: 10px 22px; font-size: 15px; font-weight: 700;
+            cursor: pointer;
+        }
+        .form button:hover { background: #7dd3fc; }
+        .error { color: #f87171; font-size: 14px; margin: -18px 0 20px; }
+
+        .msg {
+            background: #1e293b; border-radius: 12px;
+            padding: 18px 20px; margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+        }
+        .meta {
+            display: flex; justify-content: space-between;
+            font-size: 13px; color: #94a3b8; margin-bottom: 8px;
+        }
+        .meta strong { color: #38bdf8; }
+        .msg p { margin: 0; line-height: 1.8; white-space: pre-wrap; }
+        .empty { color: #64748b; text-align: center; padding: 40px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ title }}</h1>
+        <p class="sub">{{ message }}</p>
+
+        <form class="form" method="post">
+            {% csrf_token %}
+            <input name="name" placeholder="你的名字" maxlength="48" value="{{ name }}">
+            <textarea name="content" placeholder="写点什么……" rows="3">{{ content }}</textarea>
+            <button type="submit">发布留言</button>
+        </form>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+        {% for m in messages %}
+            <div class="msg">
+                <div class="meta">
+                    <strong>{{ m.name }}</strong>
+                    <span>{{ m.created_at|date:"Y-m-d H:i" }}</span>
+                </div>
+                <p>{{ m.content }}</p>
+            </div>
+        {% empty %}
+            <p class="empty">还没有留言，写下第一条吧。</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
