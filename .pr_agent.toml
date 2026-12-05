@@ -1,6 +1,8 @@
 [config]
 model = "opencode_go/hy4-flash"
 fallback_models = []
+# PR-Agent has no built-in limit for hy4-flash; this is Go's verified input limit.
+custom_model_max_tokens = 983040
 
 [litellm]
 # OpenCode Go rejects requests without x-opencode-session.
