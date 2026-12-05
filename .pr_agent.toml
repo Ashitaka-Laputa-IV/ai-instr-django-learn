@@ -1,0 +1,7 @@
+[config]
+model = "opencode_go/hy4-flash"
+fallback_models = []
+
+[litellm]
+# OpenCode Go rejects requests without x-opencode-session.
+add_session_id_to_requests = true
